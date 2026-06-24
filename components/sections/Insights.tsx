@@ -1,83 +1,145 @@
 "use client";
 
-import { ArrowUpRight, TrendingUp } from "lucide-react";
-import { insights } from "@/lib/content";
-import { Section, Eyebrow } from "@/components/ui/Section";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { ArrowUpRight, Linkedin } from "lucide-react";
 
-const KIND_COLOR: Record<string, string> = {
-  "Self-observation": "bg-petrol/10 text-petrol border-petrol/20",
-  "Perspective": "bg-sprout/10 text-sprout border-sprout/20",
-  "Field note": "bg-amber-500/10 text-amber-600 border-amber-500/20 dark:text-amber-400",
-};
+const INSIGHTS = [
+  {
+    type: "Self-observation",
+    title: "Self-observation Season 2: same food, with Glycomics",
+    body: "What a continuous glucose monitor shows when the only variable that changes is the formulation — a steadier post-meal curve, no sudden drop.",
+    source: "LinkedIn · Beyond Bound®",
+    href: "https://www.linkedin.com/in/priyanshu-chauhan-963981212/",
+    accent: "#2FA37C",
+  },
+  {
+    type: "Perspective",
+    title: "Why metabolic health is India's quiet epidemic",
+    body: "Irregular meals, more sugar, more sitting. The case for gentle, daily, measured prevention over aggressive intervention.",
+    source: "LinkedIn · Beyond Bound®",
+    href: "https://www.linkedin.com/in/priyanshu-chauhan-963981212/",
+    accent: "#C8A96E",
+  },
+  {
+    type: "Field note",
+    title: "Ayurveda, meet the glucose monitor",
+    body: "Holding traditional wellness knowledge to modern measurement — and why that combination, done honestly, is the opportunity.",
+    source: "LinkedIn · Beyond Bound®",
+    href: "https://www.linkedin.com/in/priyanshu-chauhan-963981212/",
+    accent: "#0E5C57",
+  },
+];
 
-export function Insights() {
+export default function Insights() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <Section id="insights" tint>
-      <Reveal>
-        <Eyebrow>Field notes & perspectives</Eyebrow>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="mt-6 max-w-2xl font-display text-3xl font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[2.6rem]">
-            Thinking out loud, in public.
-          </h2>
-          <div className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 dark:bg-surface/40">
-            <TrendingUp size={14} className="text-petrol" />
-            <span className="font-mono text-[11px] text-slate">Updated on LinkedIn</span>
-          </div>
-        </div>
-      </Reveal>
-
-      <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {insights.map((ins) => (
-          <StaggerItem key={ins.title}>
-            <a
-              href={ins.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-petrol/30 hover:shadow-[0_24px_60px_-20px_rgb(var(--petrol)/0.2)] dark:bg-surface/35 dark:backdrop-blur-xl dark:backdrop-saturate-150 dark:hover:bg-surface/60"
-            >
-              {/* Kind badge */}
-              <span className={`self-start rounded-full border px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider ${KIND_COLOR[ins.kind] ?? "bg-mist text-slate"}`}>
-                {ins.kind}
-              </span>
-
-              <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-ink transition-colors duration-200 group-hover:text-petrol">
-                {ins.title}
-              </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">{ins.excerpt}</p>
-
-              <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
-                <span className="font-mono text-[10px] text-slate">{ins.source}</span>
-                <ArrowUpRight
-                  size={15}
-                  className="text-slate transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-petrol"
-                />
-              </div>
-            </a>
-          </StaggerItem>
-        ))}
-      </Stagger>
-
-      {/* LinkedIn CTA strip */}
-      <Reveal delay={0.2}>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper p-6 dark:bg-surface/30">
+    <section id="insights" className="section-padding" style={{ background: "var(--bg-2)" }}>
+      <div className="section-container">
+        {/* Header */}
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: 32 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12"
+        >
           <div>
-            <p className="font-display text-base font-semibold text-ink">More on LinkedIn</p>
-            <p className="mt-1 text-sm text-slate">
-              Self-observation notes, market perspectives, and founder reflections — published regularly.
-            </p>
+            <div className="eyebrow mb-4">Field notes & perspectives</div>
+            <h2
+              className="font-bold"
+              style={{ fontSize: "clamp(2rem, 5vw, 3.25rem)", color: "var(--text-primary)" }}
+            >
+              Thinking out loud, in public.
+            </h2>
           </div>
           <a
             href="https://www.linkedin.com/in/priyanshu-chauhan-963981212/"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shine inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-8px_rgb(var(--petrol)/0.45)]"
+            className="flex items-center gap-2 text-sm font-medium hover:opacity-80 transition-opacity flex-shrink-0"
+            style={{ color: "var(--sprout)" }}
           >
-            Follow on LinkedIn
+            <Linkedin size={16} />
+            More on LinkedIn
             <ArrowUpRight size={14} />
           </a>
+        </motion.div>
+
+        {/* Cards */}
+        <div className="grid md:grid-cols-3 gap-5 mb-10">
+          {INSIGHTS.map((insight, i) => (
+            <motion.a
+              key={insight.title}
+              href={insight.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 24 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.1 + i * 0.1, duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
+              className="insight-card group"
+            >
+              {/* Type label */}
+              <span
+                className="text-xs font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full self-start"
+                style={{ background: `${insight.accent}15`, color: insight.accent }}
+              >
+                {insight.type}
+              </span>
+
+              <h3
+                className="text-base font-semibold leading-snug"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {insight.title}
+              </h3>
+
+              <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--text-secondary)" }}>
+                {insight.body}
+              </p>
+
+              {/* Footer */}
+              <div className="flex items-center justify-between pt-2 border-t"
+                style={{ borderColor: "var(--border)" }}>
+                <div className="flex items-center gap-2">
+                  <Linkedin size={12} style={{ color: "var(--text-muted)" }} />
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>
+                    {insight.source}
+                  </span>
+                </div>
+                <ArrowUpRight
+                  size={14}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity"
+                  style={{ color: insight.accent }}
+                />
+              </div>
+            </motion.a>
+          ))}
         </div>
-      </Reveal>
-    </Section>
+
+        {/* CTA row */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="text-center"
+        >
+          <p className="text-sm mb-4" style={{ color: "var(--text-muted)" }}>
+            Self-observation notes, market perspectives, and founder reflections — published regularly.
+          </p>
+          <a
+            href="https://www.linkedin.com/in/priyanshu-chauhan-963981212/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline"
+          >
+            <Linkedin size={16} />
+            Follow on LinkedIn
+          </a>
+        </motion.div>
+      </div>
+    </section>
   );
 }

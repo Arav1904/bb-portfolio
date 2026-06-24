@@ -21,8 +21,10 @@ const config: Config = {
         danger: "rgb(var(--danger) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-geist)", "system-ui", "sans-serif"],
+        // Primary: Geist Sans (ships with 'geist' npm package, no network fetch at build time).
+        // Falls back to system-ui. --font-inter is now an alias for Geist in globals.css.
+        sans: ["var(--font-geist-sans)", "var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-geist-sans)", "var(--font-geist)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {

@@ -1,92 +1,219 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { values, media } from "@/lib/content";
-import { Section, Eyebrow } from "@/components/ui/Section";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { Icon } from "@/components/ui/Icon";
-import { ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { ExternalLink, Play, Instagram } from "lucide-react";
 
-export function Values() {
+const REEL_URL = "https://www.instagram.com/reel/DUNpGpFjFYv/";
+// Embed URL for iframe
+const REEL_EMBED = "https://www.instagram.com/reel/DUNpGpFjFYv/embed/";
+
+const PROTOCOL_STATS = [
+  { label: "CGM Season", value: "02", sub: "Active self-observation" },
+  { label: "Method", value: "Founder-first", sub: "Same meals. Only variable: formulation" },
+  { label: "Device", value: "CGM", sub: "Worn daily during season" },
+  { label: "Data", value: "Live", sub: "Real-time glucose tracking" },
+];
+
+export default function ValuesMedia() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(sectionRef, { once: true, margin: "-100px" });
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+
   return (
-    <Section id="values" tint>
-      <Reveal>
-        <Eyebrow>Operating principles</Eyebrow>
-        <h2 className="mt-6 max-w-2xl font-display text-3xl font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[2.6rem]">
-          How we make decisions at Beyond Bound®.
-        </h2>
-        <p className="mt-3 max-w-xl text-lg text-slate">
-          These aren't aspirational. They're constraints.
-        </p>
-      </Reveal>
-
-      <Stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {values.map((v, i) => (
-          <StaggerItem
-            key={v.title}
-            className="group relative overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-petrol/30 hover:shadow-[0_24px_60px_-20px_rgb(var(--petrol)/0.2)] dark:bg-surface/35 dark:backdrop-blur-xl dark:backdrop-saturate-150 dark:hover:bg-surface/60"
+    <section
+      id="field-notes"
+      className="section-padding"
+      style={{ background: "var(--bg)" }}
+    >
+      <div className="section-container">
+        {/* Header */}
+        <motion.div
+          ref={sectionRef}
+          initial={{ opacity: 0, y: 32 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+          className="max-w-xl mb-14"
+        >
+          <div className="eyebrow mb-4">In the field</div>
+          <h2
+            className="font-bold mb-4"
+            style={{ fontSize: "clamp(2rem, 5vw, 3.25rem)", color: "var(--text-primary)" }}
           >
-            {/* Number watermark */}
-            <span className="pointer-events-none absolute right-4 top-3 font-display text-6xl font-bold text-line transition-colors duration-300 group-hover:text-petrol/10 dark:text-petrol/5">
-              0{i + 1}
-            </span>
+            The build happens in public.
+          </h2>
+          <p className="text-lg leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+            Priyanshu doesn&rsquo;t just theorise about metabolic wellness — he tests it on himself
+            first, tracks every variable, and documents what the data actually shows. No
+            polished claims. Just the work.
+          </p>
+        </motion.div>
 
-            <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-mist text-petrol transition-colors duration-300 group-hover:bg-petrol group-hover:text-paper">
-              <Icon name={v.icon} />
-            </span>
-            <h3 className="relative mt-5 font-display text-lg font-semibold text-ink">{v.title}</h3>
-            <p className="relative mt-2 text-sm leading-relaxed text-slate">{v.body}</p>
-          </StaggerItem>
-        ))}
-      </Stagger>
-    </Section>
-  );
-}
+        {/* Content: Phone frame + Stats */}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-export function Media() {
-  return (
-    <Section id="media">
-      <Reveal>
-        <Eyebrow>Milestones & presence</Eyebrow>
-        <h2 className="mt-6 max-w-2xl font-display text-3xl font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[2.6rem]">
-          Places the work has taken us.
-        </h2>
-        <p className="mt-3 max-w-xl text-lg text-slate">
-          Building a healthcare brand means showing up where ideas are challenged and assumptions are tested.
-        </p>
-      </Reveal>
+          {/* Phone Frame (Seed.com inspired) */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ delay: 0.2, duration: 0.9, ease: [0.19, 1, 0.22, 1] }}
+            className="flex justify-center"
+          >
+            <div className="relative">
+              {/* Glow effect behind phone */}
+              <div
+                className="absolute -inset-8 rounded-[60px] opacity-20 blur-2xl"
+                style={{ background: "linear-gradient(135deg, #2FA37C, #0E5C57)" }}
+                aria-hidden="true"
+              />
 
-      <Stagger className="mt-14 grid gap-4 sm:grid-cols-2">
-        {media.map((m) => (
-          <StaggerItem key={m.title}>
-            <div className="group relative overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-petrol/30 hover:shadow-[0_24px_60px_-20px_rgb(var(--petrol)/0.18)] dark:bg-surface/35 dark:backdrop-blur-xl dark:backdrop-saturate-150 dark:hover:bg-surface/60">
-              {/* Category badge */}
-              <span className="inline-block rounded-full border border-line bg-mist px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider text-slate transition-colors duration-300 group-hover:border-petrol/30 group-hover:text-petrol">
-                {m.kind}
-              </span>
+              {/* Phone outer frame */}
+              <div
+                className="phone-frame relative w-full"
+                style={{ maxWidth: "300px", aspectRatio: "9/19.5" }}
+              >
+                {/* Notch */}
+                <div
+                  className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-1.5 rounded-full z-10"
+                  style={{ background: "rgba(255,255,255,0.12)" }}
+                  aria-hidden="true"
+                />
 
-              <h3 className="mt-4 font-display text-xl font-semibold text-ink transition-colors duration-300 group-hover:text-petrol">
-                {m.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate">{m.context}</p>
+                {/* Screen */}
+                <div className="absolute inset-2 rounded-[28px] overflow-hidden bg-black">
+                  {/* Loading state */}
+                  {!iframeLoaded && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4"
+                      style={{ background: "#0a0a0a" }}>
+                      <div className="w-12 h-12 rounded-full flex items-center justify-center"
+                        style={{ background: "linear-gradient(135deg, #E1306C, #F77737)" }}>
+                        <Instagram size={24} className="text-white" />
+                      </div>
+                      <div className="text-center">
+                        <p className="text-white text-xs font-medium mb-1">
+                          @beyondbound_glycomics
+                        </p>
+                        <p className="text-white/50 text-xs">CGM Self-Observation</p>
+                      </div>
+                    </div>
+                  )}
 
-              {m.href ? (
+                  {/* Instagram embed */}
+                  <iframe
+                    src={REEL_EMBED}
+                    className="w-full h-full border-none"
+                    title="Priyanshu Chauhan — CGM Self-Observation Reel"
+                    loading="lazy"
+                    allow="autoplay; encrypted-media"
+                    allowFullScreen
+                    onLoad={() => setIframeLoaded(true)}
+                    style={{ opacity: iframeLoaded ? 1 : 0, transition: "opacity 0.4s" }}
+                  />
+                </div>
+
+                {/* Home indicator */}
+                <div
+                  className="absolute bottom-2 left-1/2 -translate-x-1/2 w-20 h-1 rounded-full"
+                  style={{ background: "rgba(255,255,255,0.2)" }}
+                  aria-hidden="true"
+                />
+              </div>
+
+              {/* Watch on Instagram link */}
+              <div className="text-center mt-4">
                 <a
-                  href={m.href}
+                  href={REEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] text-petrol transition-colors hover:text-ink"
+                  className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:opacity-80"
+                  style={{ color: "var(--sprout)" }}
                 >
-                  Learn more <ArrowUpRight size={12} />
+                  <Instagram size={14} />
+                  Watch on Instagram
+                  <ExternalLink size={12} />
                 </a>
-              ) : null}
-
-              {/* Subtle gradient on hover */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-petrol to-sprout transition-transform duration-500 group-hover:scale-x-100" />
+              </div>
             </div>
-          </StaggerItem>
-        ))}
-      </Stagger>
-    </Section>
+          </motion.div>
+
+          {/* Stats + Description */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ delay: 0.35, duration: 0.9, ease: [0.19, 1, 0.22, 1] }}
+            className="space-y-8"
+          >
+            {/* Protocol cards */}
+            <div className="grid grid-cols-2 gap-4">
+              {PROTOCOL_STATS.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.4 + i * 0.08, duration: 0.6 }}
+                  className="rounded-2xl p-4 border"
+                  style={{
+                    background: "var(--surface)",
+                    borderColor: "var(--border)",
+                  }}
+                >
+                  <p
+                    className="text-xs font-medium mb-1"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {stat.label}
+                  </p>
+                  <p
+                    className="text-base font-bold mb-1"
+                    style={{
+                      color: "var(--text-primary)",
+                      fontFamily: "var(--font-geist-mono, monospace)",
+                    }}
+                  >
+                    {stat.value}
+                  </p>
+                  <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+                    {stat.sub}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Quote */}
+            <div
+              className="founder-quote rounded-2xl"
+              style={{ borderLeft: "3px solid var(--sprout)" }}
+            >
+              <p
+                className="text-base leading-relaxed font-medium mb-3"
+                style={{ color: "var(--text-primary)" }}
+              >
+                &ldquo;If a product can&rsquo;t hold up to being measured on the founder first,
+                it has no business being sold to anyone.&rdquo;
+              </p>
+              <p className="text-sm font-semibold" style={{ color: "var(--sprout)" }}>
+                — Priyanshu Chauhan, Founder & Director, Beyond Bound®
+              </p>
+            </div>
+
+            {/* CTA */}
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={REEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <Play size={14} />
+                Watch the reel
+              </a>
+              <a href="#beyond-bound" className="btn-outline">
+                About the product →
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
   );
 }

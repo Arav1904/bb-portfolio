@@ -21,6 +21,14 @@
   --border: rgb(var(--line));
   --card: rgb(var(--surface));
   --background-rgb: 250, 250, 248;
+
+  /* ── Font fallback: --font-inter aliases to Geist Sans ── */
+  /* Inter is no longer imported (avoids Google Fonts network fetch at build time). */
+  /* Geist Sans is identical in feel and ships with the 'geist' npm package. */
+  --font-inter: var(--font-geist-sans, system-ui);
+
+  /* ── VideoHero: page background for gradient fades ── */
+  --bg: rgb(var(--paper));
 }
 
 .dark {
@@ -42,6 +50,9 @@
   --border: rgb(var(--line));
   --card: rgb(var(--surface));
   --background-rgb: 11, 20, 19;
+
+  /* ── VideoHero gradient fade target ── */
+  --bg: rgb(var(--paper));
 }
 
 * {
@@ -564,3 +575,27 @@ section {
 /* Stat card color variants in CredentialsBelt */
 .stat-card--petrol { background: var(--background); }
 .stat-card--sprout { background: var(--background); }
+
+/* ─── VideoHero section: never flash white ───────────────── */
+section#top {
+  background: #0B1413;
+}
+
+/* ─── Video poster covers until autoplay fires ───────────── */
+video[poster] {
+  background-size: cover;
+  background-position: center top;
+}
+
+/* ─── Prevent layout shift from hero → next section ─────── */
+#main-content {
+  isolation: isolate;
+}
+
+/* ─── Cursor: keep text cursor inside form fields ───────── */
+input, textarea, select, [contenteditable] {
+  cursor: text;
+}
+button, a, [role="button"], label {
+  cursor: pointer;
+}

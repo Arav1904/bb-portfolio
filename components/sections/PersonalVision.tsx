@@ -1,80 +1,232 @@
-import { personal, vision } from "@/lib/content";
-import { Section, Eyebrow } from "@/components/ui/Section";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { Icon } from "@/components/ui/Icon";
-import { ParallaxImage } from "@/components/ui/ParallaxImage";
+"use client";
 
-export function Personal() {
+import { useRef } from "react";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
+
+const VISION_POINTS = [
+  {
+    icon: "→",
+    title: "Proactive, not reactive.",
+    body: "We stop waiting for a diagnosis before we start paying attention. The data is available now. The tools exist. The gap is intention.",
+    accent: "#2FA37C",
+  },
+  {
+    icon: "→",
+    title: "Measured, not marketed.",
+    body: "Wellness products will be expected to show their evidence. 'Natural' will have to mean 'proven.' Trust will need receipts.",
+    accent: "#C8A96E",
+  },
+  {
+    icon: "→",
+    title: "Indian on its own terms.",
+    body: "Traditional knowledge held to modern instruments — affordable and ordinary. Ayurveda and CGMs coexist. That's the future.",
+    accent: "#0E5C57",
+  },
+];
+
+const FUTURE_PILLARS = [
+  {
+    number: "01",
+    title: "Evidence library",
+    body: "Building India's first open-access CGM self-observation dataset for natural wellness supplements.",
+  },
+  {
+    number: "02",
+    title: "Product line expansion",
+    body: "Beyond glucose — moving into sleep, stress, and metabolic co-factors. All measured. All founder-tested first.",
+  },
+  {
+    number: "03",
+    title: "Accessible pricing",
+    body: "Premium quality at everyday Indian price points. Not a luxury. A default.",
+  },
+];
+
+// Default export — matches your local 222-line file.
+// Named exports below keep backward-compat with any page.tsx that uses { Personal } or { Vision }.
+export default function PersonalVision() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef  = useRef<HTMLDivElement>(null);
+  const inView = useInView(headerRef, { once: true, margin: "-100px" });
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const yBg = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+
   return (
-    <Section id="personal">
-      <Reveal>
-        <Eyebrow>{personal.eyebrow}</Eyebrow>
-        <h2 className="mt-6 max-w-2xl font-display text-3xl font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[2.6rem]">
-          {personal.title}
-        </h2>
-      </Reveal>
-
-      <Stagger className="mt-14 grid gap-6 md:grid-cols-3">
-        {personal.items.map((p) => (
-          <StaggerItem
-            key={p.title}
-            className="group rounded-2xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-petrol/30 hover:shadow-[0_24px_60px_-20px_rgb(var(--petrol)/0.2)] dark:bg-surface/50 dark:backdrop-blur-xl dark:backdrop-saturate-150 dark:hover:bg-surface/70"
-          >
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-mist text-petrol transition-colors duration-300 group-hover:bg-petrol group-hover:text-paper">
-              <Icon name={p.icon} />
-            </span>
-            <h3 className="mt-4 font-display text-lg font-semibold text-ink">{p.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate">{p.body}</p>
-          </StaggerItem>
-        ))}
-      </Stagger>
-    </Section>
-  );
-}
-
-export function Vision() {
-  return (
-    <section id="vision" className="relative overflow-hidden px-6 py-32 sm:py-44">
-      {/* Parallax background photo */}
-      <div className="absolute inset-0 -z-10">
-        <ParallaxImage
+    <section
+      ref={sectionRef}
+      id="vision"
+      className="relative overflow-hidden"
+      style={{ minHeight: "100vh" }}
+    >
+      {/* Parallax dark background image */}
+      <motion.div
+        className="absolute inset-0 z-0"
+        style={{ y: yBg }}
+        aria-hidden="true"
+      >
+        <Image
           src="/images/priyanshu-rooftop.png"
-          alt=""
-          sizes="100vw"
-          strength={70}
-          wrapperClassName="h-full w-full"
-          className="object-center opacity-[0.13] dark:opacity-[0.09]"
+          alt="Priyanshu Chauhan — Vision"
+          fill
+          className="object-cover object-center"
+          quality={85}
+          priority={false}
         />
-        {/* Gradient overlay — stronger at edges for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-paper via-paper/50 to-paper" />
-      </div>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(11,20,19,0.92) 0%, rgba(14,92,87,0.70) 50%, rgba(11,20,19,0.92) 100%)",
+          }}
+        />
+      </motion.div>
 
-      <div className="mx-auto w-full max-w-shell">
-        <Reveal>
-          <Eyebrow>{vision.eyebrow}</Eyebrow>
-          <h2 className="mt-7 max-w-3xl font-display text-3xl font-semibold leading-[1.06] tracking-tightest text-ink sm:text-5xl">
-            {vision.question}
-          </h2>
-        </Reveal>
+      {/* Noise texture */}
+      <div
+        className="absolute inset-0 z-0 opacity-30"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E\")",
+        }}
+      />
 
-        <div className="mt-10 max-w-2xl space-y-5">
-          {vision.answer.map((a, i) => (
-            <Reveal key={i} delay={i * 0.1}>
-              <p className="text-lg leading-relaxed text-slate">{a}</p>
-            </Reveal>
-          ))}
-          <Reveal delay={0.35}>
-            <blockquote className="mt-8 rounded-2xl border border-petrol/20 bg-petrol/5 px-7 py-6 dark:bg-petrol/10">
-              <p className="font-display text-2xl font-semibold leading-snug tracking-tight text-petrol">
-                {vision.closing}
-              </p>
-              <footer className="mt-4 font-mono text-xs text-slate">
-                — Priyanshu Chauhan, Founder & Director, Beyond Bound®
-              </footer>
-            </blockquote>
-          </Reveal>
+      <div className="section-padding relative z-10">
+        <div className="section-container">
+          {/* Header */}
+          <motion.div
+            ref={headerRef}
+            initial={{ opacity: 0, y: 40 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.9, ease: [0.19, 1, 0.22, 1] }}
+            className="text-center mb-16"
+          >
+            <div className="eyebrow mb-4" style={{ color: "rgba(47,163,124,0.9)" }}>
+              The Vision
+            </div>
+            <h2
+              className="font-bold text-white mb-4"
+              style={{ fontSize: "clamp(2.25rem, 6vw, 4rem)", lineHeight: 1.1 }}
+            >
+              What does{" "}
+              <span
+                style={{
+                  background: "linear-gradient(135deg, #2FA37C, #C8A96E)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                healthcare
+              </span>
+              <br />
+              look like in 2035?
+            </h2>
+            <p
+              className="text-lg max-w-lg mx-auto leading-relaxed"
+              style={{ color: "rgba(255,255,255,0.6)" }}
+            >
+              The direction is fixed. The question is how fast India gets there.
+            </p>
+          </motion.div>
+
+          {/* Vision cards — glassmorphism */}
+          <div className="grid md:grid-cols-3 gap-6 mb-16">
+            {VISION_POINTS.map((v, i) => (
+              <motion.div
+                key={v.title}
+                initial={{ opacity: 0, y: 32 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.15 + i * 0.12, duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+                className="vision-card"
+              >
+                <div
+                  className="w-8 h-8 rounded-full flex items-center justify-center mb-4 font-bold text-sm"
+                  style={{ background: `${v.accent}25`, color: v.accent }}
+                >
+                  {v.icon}
+                </div>
+                <h3
+                  className="text-base font-semibold mb-2"
+                  style={{ color: "rgba(255,255,255,0.9)" }}
+                >
+                  {v.title}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+                  {v.body}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Quote */}
+          <motion.blockquote
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={inView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ delay: 0.5, duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+            className="text-center mb-16"
+          >
+            <p
+              className="font-medium italic mb-4"
+              style={{
+                fontSize: "clamp(1.25rem, 3vw, 1.75rem)",
+                color: "rgba(255,255,255,0.85)",
+                maxWidth: "640px",
+                margin: "0 auto 1rem",
+              }}
+            >
+              &ldquo;That&rsquo;s the India I&rsquo;m building Beyond Bound for.&rdquo;
+            </p>
+            <cite
+              className="not-italic text-sm font-medium"
+              style={{ color: "rgba(47,163,124,0.85)" }}
+            >
+              — Priyanshu Chauhan, Founder &amp; Director, Beyond Bound®
+            </cite>
+          </motion.blockquote>
+
+          {/* Future pillars */}
+          <div
+            className="grid md:grid-cols-3 gap-px rounded-2xl overflow-hidden"
+            style={{ border: "1px solid rgba(255,255,255,0.08)" }}
+          >
+            {FUTURE_PILLARS.map((p, i) => (
+              <motion.div
+                key={p.number}
+                initial={{ opacity: 0, y: 24 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.6 + i * 0.1, duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
+                className="p-6"
+                style={{ background: "rgba(255,255,255,0.04)" }}
+              >
+                <span
+                  className="block text-xs font-bold tracking-widest mb-3"
+                  style={{
+                    color: "#2FA37C",
+                    fontFamily: "var(--font-geist-mono, monospace)",
+                  }}
+                >
+                  {p.number}
+                </span>
+                <h3 className="text-base font-semibold mb-2 text-white">{p.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
+                  {p.body}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+// Named re-exports for backward compat — page.tsx versions that import
+// { Personal } or { Vision } will also work without errors.
+export { PersonalVision as Personal, PersonalVision as Vision };

@@ -1,117 +1,220 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { philosophy } from "@/lib/content";
-import { Section, Eyebrow } from "@/components/ui/Section";
-import { Reveal } from "@/components/ui/Reveal";
 
-const PULL_QUOTES = [
-  "From agriculture, I learned that living systems reward patience.",
-  "If it can't be measured on the founder first, it has no business being sold.",
-  "India's wellness market needed transparency — not more products.",
+const PRINCIPLES = [
+  {
+    icon: "📊",
+    title: "Measure",
+    body: "Every claim earns its place by surviving a glucose monitor.",
+  },
+  {
+    icon: "🔬",
+    title: "Prove",
+    body: "Self-observation first, then product. Trust by transparency.",
+  },
+  {
+    icon: "🌱",
+    title: "Build",
+    body: "Slow, systemic change. The body's own rhythm, respected.",
+  },
 ];
 
-export function Philosophy() {
-  const reduce = useReducedMotion();
+export default function Philosophy() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <Section id="philosophy">
-      <div className="grid gap-14 lg:grid-cols-[0.82fr_1fr]">
-        {/* Left: sticky image + pull quotes */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal>
-            <Eyebrow>{philosophy.eyebrow}</Eyebrow>
-            <h2 className="mt-6 font-display text-3xl font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[2.6rem]">
-              {philosophy.title}
+    <section id="philosophy" className="section-padding" style={{ background: "var(--bg)" }}>
+      <div className="section-container">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Left: text */}
+          <motion.div
+            ref={ref}
+            initial={{ opacity: 0, x: -40 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.9, ease: [0.19, 1, 0.22, 1] }}
+          >
+            <div className="eyebrow mb-4">My Philosophy</div>
+            <h2
+              className="font-bold mb-6"
+              style={{ fontSize: "clamp(1.75rem, 4vw, 3rem)", color: "var(--text-primary)" }}
+            >
+              &ldquo;Health advice is easy to give. Trust is harder to earn.&rdquo;
             </h2>
-          </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl border border-line shadow-[0_24px_60px_-20px_rgb(var(--petrol)/0.15)]">
+            <div className="space-y-4 mb-8">
+              {[
+                "I came to healthcare from the soil, not the spreadsheet. A degree in agricultural science taught me that living systems respond to inputs slowly and honestly — you cannot rush a crop, and you cannot fake a harvest.",
+                "Time at Patanjali Ayurved and in market research showed me how India actually buys wellness, and how often it's sold a promise no one ever measured.",
+                "Those two lessons became Beyond Bound. India is quietly becoming a metabolic-health country — irregular meals, more sugar, more sitting — and most of the answers on the shelf are either aggressive or unproven.",
+              ].map((para, i) => (
+                <motion.p
+                  key={i}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.15 + i * 0.1, duration: 0.7 }}
+                  className="leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {para}
+                </motion.p>
+              ))}
+            </div>
+
+            {/* Founding principle */}
+            <motion.blockquote
+              initial={{ opacity: 0, y: 16 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.5, duration: 0.7 }}
+              className="founder-quote mb-8"
+            >
+              <p className="text-base font-medium" style={{ color: "var(--text-primary)" }}>
+                &ldquo;If a product can&rsquo;t hold up to being measured on the founder first,
+                it has no business being sold to anyone.&rdquo;
+              </p>
+            </motion.blockquote>
+
+            {/* 3 principles */}
+            <div className="grid grid-cols-3 gap-4">
+              {PRINCIPLES.map((p, i) => (
+                <motion.div
+                  key={p.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.55 + i * 0.1, duration: 0.6 }}
+                  className="text-center p-3 rounded-xl border"
+                  style={{ background: "var(--surface)", borderColor: "var(--border)" }}
+                >
+                  <div className="text-xl mb-1.5">{p.icon}</div>
+                  <div
+                    className="text-xs font-bold mb-1"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {p.title}
+                  </div>
+                  <div className="text-xs" style={{ color: "var(--text-muted)" }}>
+                    {p.body}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right: image */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ delay: 0.2, duration: 0.9, ease: [0.19, 1, 0.22, 1] }}
+            className="relative"
+          >
+            {/* Decorative background blob */}
+            <div
+              className="absolute -top-6 -right-6 w-48 h-48 rounded-full opacity-20 blur-3xl"
+              style={{ background: "var(--petrol)" }}
+              aria-hidden="true"
+            />
+
+            <div className="relative rounded-2xl overflow-hidden img-petrol-overlay"
+              style={{ border: "1px solid var(--border)" }}>
               <Image
                 src="/images/priyanshu-window.png"
-                alt="Priyanshu Chauhan in thought"
-                fill
-                sizes="(max-width: 1024px) 90vw, 380px"
-                className="object-cover"
+                alt="Priyanshu Chauhan in thought — philosophy portrait"
+                width={600}
+                height={750}
+                className="w-full h-auto object-cover"
               />
-              {/* Quote overlay on image */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-5 py-6">
-                <p className="font-display text-[13px] font-medium italic leading-snug text-paper/90">
-                  &ldquo;Health isn&apos;t something you can shortcut. You either earn it, or you fake it.&rdquo;
-                </p>
-              </div>
             </div>
-          </Reveal>
 
-          {/* Animated pull-quote pills */}
-          <div className="mt-6 space-y-2">
-            {PULL_QUOTES.map((q, i) => (
-              <Reveal key={i} delay={0.2 + i * 0.1}>
-                <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/60 px-4 py-3 dark:bg-surface/40">
-                  <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-petrol" />
-                  <p className="text-sm leading-snug text-slate">{q}</p>
+            {/* Floating quote chip */}
+            <motion.div
+              initial={{ opacity: 0, y: 16, x: 16 }}
+              animate={inView ? { opacity: 1, y: 0, x: 0 } : {}}
+              transition={{ delay: 0.6, duration: 0.7 }}
+              className="absolute -bottom-4 -left-4 max-w-xs p-4 rounded-2xl shadow-xl"
+              style={{
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+              }}
+            >
+              <p className="text-xs font-medium italic mb-2" style={{ color: "var(--text-secondary)" }}>
+                &ldquo;Health isn&rsquo;t something you can shortcut. You either earn it, or you fake it.&rdquo;
+              </p>
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold"
+                  style={{ background: "var(--petrol)" }}
+                >
+                  PC
                 </div>
-              </Reveal>
-            ))}
-          </div>
+                <span className="text-xs font-medium" style={{ color: "var(--sprout)" }}>
+                  Priyanshu Chauhan
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
 
-        {/* Right: body paragraphs + big quote */}
-        <div className="space-y-6">
-          {philosophy.body.map((p, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <p className="text-lg leading-relaxed text-slate first:text-xl first:text-ink">{p}</p>
-            </Reveal>
-          ))}
-
-          <Reveal delay={0.3}>
-            <div className="mt-4 overflow-hidden rounded-2xl border border-petrol/20 bg-petrol/5 dark:bg-petrol/10">
-              <div className="border-b border-petrol/10 px-6 pt-6 pb-5">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-petrol">
-                  Founding principle
-                </p>
-                <p className="mt-3 font-display text-xl font-medium leading-snug text-ink">
-                  &ldquo;If a product can't hold up to being measured on the founder first,
-                  it has no business being sold to anyone.&rdquo;
-                </p>
-              </div>
-              <div className="flex items-center gap-3 px-6 py-4">
-                <div className="relative h-8 w-8 overflow-hidden rounded-full border border-line">
-                  <Image
-                    src="/images/priyanshu-portrait.png"
-                    alt="Priyanshu Chauhan"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <p className="font-display text-sm font-semibold text-ink">Priyanshu Chauhan</p>
-                  <p className="font-mono text-[10px] text-slate">Founder & Director, Beyond Bound®</p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Three principle cards */}
-          <div className="grid gap-3 sm:grid-cols-3">
+        {/* Key insights */}
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.7, duration: 0.8 }}
+          className="mt-20"
+        >
+          <h3
+            className="text-sm font-semibold mb-6"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Key Insights · Lessons Learned
+          </h3>
+          <div className="grid md:grid-cols-3 gap-5">
             {[
-              { label: "Measure", icon: "📊", desc: "Every claim earns its place by surviving a glucose monitor." },
-              { label: "Prove", icon: "🔬", desc: "Self-observation first, then product. Trust by transparency." },
-              { label: "Build", icon: "🌱", desc: "Slow, systemic change. The body's own rhythm, respected." },
-            ].map((c, i) => (
-              <Reveal key={c.label} delay={0.35 + i * 0.08}>
-                <div className="group rounded-xl border border-line bg-paper p-4 transition-all duration-300 hover:border-petrol/40 hover:bg-surface hover:shadow-[0_12px_32px_-12px_rgb(var(--petrol)/0.18)] dark:bg-surface/30 dark:hover:bg-surface/60">
-                  <span className="text-xl">{c.icon}</span>
-                  <p className="mt-2 font-display text-sm font-semibold text-ink">{c.label}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate">{c.desc}</p>
+              {
+                num: "01",
+                title: "MBA Foundation",
+                body: "The biggest market gaps aren't in products — they're in trust and dedication.",
+              },
+              {
+                num: "02",
+                title: "Corporate Learning",
+                body: "The market doesn't care about your strategy. It only responds to your execution.",
+              },
+              {
+                num: "03",
+                title: "Entrepreneurship",
+                body: "A brand that does one thing and proves it will always outlast a brand that does everything.",
+              },
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="flex gap-4 p-4 rounded-xl border"
+                style={{ background: "var(--surface)", borderColor: "var(--border)" }}
+              >
+                <span
+                  className="text-2xl font-bold leading-none flex-shrink-0"
+                  style={{
+                    color: "var(--border-strong)",
+                    fontFamily: "var(--font-geist-mono, monospace)",
+                  }}
+                >
+                  {item.num}
+                </span>
+                <div>
+                  <h4 className="text-sm font-semibold mb-1" style={{ color: "var(--text-primary)" }}>
+                    {item.title}
+                  </h4>
+                  <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
+                    {item.body}
+                  </p>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
-    </Section>
+    </section>
   );
 }

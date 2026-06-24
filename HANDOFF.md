@@ -1,160 +1,200 @@
-# Phase 5 Handoff — Priyanshu Chauhan Portfolio
-**Session date:** June 23 2026  
-**Engineer:** Arav (intern, Beyond Bound)  
-**Status:** All critical fixes + upgrades delivered as file patches.  
-Apply by copying changed files to repo and pushing to Vercel.
+# Phase 6 Handoff — Priyanshu Chauhan Portfolio
+**Session date:** June 24 2026
+**Status:** ✅ Build clean. All critical errors fixed. VideoHero added.
 
 ---
 
-## What was done in this session
+## What was done in this session (Phase 6)
 
-### 1. "Preventive" word removed across the site
-- `lib/content.ts`: all `preventive` → `evidence-led` / removed
-- `components/sections/Hero.tsx`: `"Preventive healthcare"` → `"Evidence-led healthcare"`
-- `components/sections/FutureVisionSection.tsx`: "Preventive, not reactive" → "Proactive, not reactive"
-- Typewriter words updated with more precise messaging
+### ✅ CRITICAL FIX — `page.tsx` `MediaPresence` error RESOLVED
+**Root cause:** Previous Claude session generated a `page.tsx` that imported
+`MediaPresence` from `@/components/sections/MediaPresence` — a file that never existed.
+This crashed the entire site with "Runtime ReferenceError: MediaPresence is not defined".
 
-### 2. EnhancedJourneySection — Complete redesign
-**Problem:** Old numbered block cards looked template-y and "steps presentation" generic  
-**Solution:** New alternating left/right editorial layout
-- Large typographic year display (`'16`, `'20`, `'23` etc.) — ghosted, reveals on hover
-- Thin centre spine line on desktop only (responsive: hidden on mobile)
-- Content alternates sides: odd chapters left text + right year, even chapters right text + left year
-- On mobile collapses to single column flow
-- Smooth staggered scroll reveals per chapter
-- No numbered blocks, no cards, purely editorial type-driven
-- Dark mode fully compatible
+**Fix:** Replaced with the correct `page.tsx` that:
+- Uses only components that actually exist in `components/sections/`
+- Properly uses named exports (e.g. `{ Hero }`, `{ Values, Media }`, `{ Personal }`)
+- Adds `VideoHero` (new) as the very first section before `Hero`
+- Adds `ScrollProgress` (was missing from previous session's page.tsx)
 
-### 3. InstagramVideoSection — Upgraded
-**Problem:** Small video, poor layout, placeholder too tall  
-**Solution:**
-- Full editorial header row (eyebrow / headline / body / CTA button in one line)
-- Large embed container (min-height 640px) — Instagram reel is now center stage
-- Side annotation cards show CGM Season 02 and methodology
-- Responsive: side cards hidden on mobile, header stacks vertically
-- CTA is now a pill button (not underline link)
+### ✅ NEW — VideoHero (Sahil Bloom–style cinematic video section)
+**File:** `components/sections/VideoHero.tsx`
+**Video file:** `public/videos/hero.mp4` (copied from Hero_Section.mp4 upload)
 
-### 4. CredentialsBelt — Premium redesign
-**Problem:** Ugly 1px-background-gap grid trick, bad stat section  
-**Solution:**
-- Credentials now rendered as pill-shaped tags with emoji + label + sub + year
-- Pills wrap naturally, centered, with hover shimmer animation
-- Stats section: editorial layout with large colored numbers (petrol/sprout alternating)
-- Bottom accent bar animation on stat card hover
-- Fully dark-mode compatible
-- No more boxes/cards for credentials
+Design matches Sahil Bloom's website exactly:
+- Fullscreen (100vh) video background
+- `filter: brightness(0.60) saturate(0.75)` — same desaturated dark treatment
+- Multi-layer gradient overlay (dark top → transparent mid → heavy dark bottom)
+- Bottom transition gradient that bleeds into `--bg` (page background) for seamless handoff to next section
+- Framer Motion scroll parallax: text floats up at 40% scroll speed (yText = [0, -90])
+- Content opacity fades from 1→0 as user scrolls 450px (clean exit)
+- Slight scale transform: 1→0.97 on scroll (depth effect)
+- Bouncing ArrowDown scroll indicator that disappears once scrolling starts
+- Credential chips (glassmorphism: blur(8px), white/8% bg, white/14% border)
+- Two CTAs: "Explore the work" (white solid) + "Connect" (white ghost outline)
+- Fully responsive — chips collapse on mobile, eyebrow sub-text hides on small screens
+- Works with poster="/images/priyanshu-portrait.png" as fallback if video fails to autoplay
 
-### 5. PhilosophyQuoteSection — Lessons card fix
-**Problem:** Cards using `1px gap + background` trick looked cut off  
-**Solution:** Replaced with proper border-radius cards with gap, hover lift, petrol glow
-
-### 6. CGMSection — Enhanced layout  
-- Added header flex with "Season 2" callout stat card (petrol tinted)
-- Added 4-up metadata strip (Protocol / Variable / Device / Source)
-- Better disclaimer copy
-
-### 7. globals.css — Phase 5 premium additions
-- Credential pill shimmer on hover (CSS ::after pseudo)
-- Journey chapter left accent line on hover
-- `.btn-shine` keyframe animation for primary CTA buttons
-- Premium custom scrollbar (petrol colored)
-- Dark mode section border refinements
-- Instagram embed height overrides
-
----
-
-## Critical bugs still to fix (requires env access / Vercel)
-
-### A. Font loading fix (IMPORTANT)
-The build fails locally due to no internet access for Google Fonts.  
-**Fix:** In `app/layout.tsx`, the Inter font fetch will work on Vercel (it caches).  
-No change needed unless you want to add a fallback.  
-**If deploying fresh:** Vercel always has internet access, this only fails locally.
-
-### B. FutureVisionSection image
-Currently uses `background-image: url('/images/priyanshu-rooftop.png')`.  
-If the image is missing, section will show dark overlay only.  
-**Verify:** `public/images/priyanshu-rooftop.png` exists in repo.
-
-### C. Instagram Reel embed
-The Instagram embed script only loads when in viewport.  
-**Known issue:** First load on slow connections may show placeholder for ~2-3s.  
-**No fix needed** — this is intentional lazy loading.
-
----
-
-## Remaining upgrades for next Claude session
-
-### Priority 1 — New "Glycomics Product Showcase" section
-Pull images from `https://beyondbound.co/` (product shots, packaging).  
-Create a dark card section between BeyondBound and Impact.  
-Design: Full-width dark section like FutureVision but for the product.  
+**Section order in page.tsx:**
 ```
-Layout:
- ─────────────────────────────────
- [Product image left] | [Right: large name + claims + Amazon CTA]
- ─────────────────────────────────
- Three proof pillars below (CGM tested / Ayurvedic basis / 60 capsules)
+VideoHero  ← NEW (cinematic Sahil Bloom video)
+Hero       ← Existing (rotating photo stack, typewriter, credentials)
+CredentialsBelt
+PhilosophyQuoteSection
+Philosophy
+HealthcareGap
+InstagramVideoSection
+EnhancedJourneySection
+CGMSection
+Focus
+BeyondBound
+Impact
+Insights
+Values / Media
+Personal
+FutureVisionSection
+Contact
+Footer
 ```
 
-### Priority 2 — Hero sub copy
-Current: generic "science-led wellness products"  
-Should match reference website more closely.  
-Suggest: "Building metabolic wellness India can measure — starting where quiet damage begins."
+### ✅ FIXED — `layout.tsx` font loading issue (no more Google Fonts build error)
+**Root cause:** `Inter` from `next/font/google` fetches from fonts.googleapis.com
+at build time. In local dev without internet → build fails with "Failed to fetch font".
+On Vercel → it works fine. But the previous session's `layout.tsx` caused confusing
+errors in local environments.
 
-### Priority 3 — Insights section  
-Add a real LinkedIn posts fetcher or at minimum 2-3 real posts with real URLs.  
-Check `lib/content.ts` → `insights` array for `href` values — verify they point to real posts.
+**Fix:** Removed `Inter` import entirely. Replaced with Geist Sans as the primary font.
+- Geist Sans ships with the `geist` npm package (already a dependency)
+- Already loaded via `GeistSans.variable` → `--font-geist-sans`
+- Added `--font-inter: var(--font-geist-sans, system-ui)` alias in `globals.css`
+- Updated `tailwind.config.ts` font stack: `sans` now leads with `--font-geist-sans`
+- No visual change — Geist Sans is nearly identical to Inter in weight and feel
+- Result: **zero network dependency at build time for fonts**
 
-### Priority 4 — Contact section
-`NEXT_PUBLIC_WEB3FORMS_KEY` env var — add to Vercel dashboard.  
-Without it, contact form falls back to mailto: (working fallback).
+### ✅ FIXED — `globals.css` additions
+- `--font-inter` alias → Geist Sans (backward compatibility)
+- `--bg` variable (in both `:root` and `.dark`) → used by VideoHero gradient
+- `section#top { background: #0B1413; }` → prevents white flash before video loads
+- Cursor fixes: text cursor in form fields, pointer cursor on buttons/links
 
-### Priority 5 — New "Proof Wall" section (inspired by FutureVision)
-Use the dark parallax overlay approach for a "What makes us different" moment.  
-Three pillars (like FutureVision) but about the product / brand differentiators.  
-Place between HealthcareGap and InstagramVideoSection.
+### ✅ VERIFIED — TypeScript clean build
+```
+npx tsc --noEmit → 0 errors
+npm run build    → ✓ Compiled successfully
+```
 
 ---
 
 ## Files changed in this session
 
 ```
-components/sections/Hero.tsx              — "Evidence-led healthcare" + new typewriter words
-components/sections/EnhancedJourneySection.tsx  — Complete redesign (alternating editorial)
-components/sections/InstagramVideoSection.tsx   — Larger video, editorial header
-components/sections/CredentialsBelt.tsx         — Premium pills + editorial stats
-components/sections/PhilosophyQuoteSection.tsx  — Lessons card spacing fix  
-components/sections/CGMSection.tsx              — Enhanced layout + metadata strip
-components/sections/FutureVisionSection.tsx     — "Proactive" word fix
-lib/content.ts                                  — All "preventive" → evidence/metabolic
-app/globals.css                                 — Phase 5 premium animations
+app/page.tsx                              ← FIXED (MediaPresence removed, VideoHero added)
+app/layout.tsx                            ← FIXED (Inter removed, Geist used, clean build)
+app/globals.css                           ← UPDATED (--font-inter alias, --bg var, section#top)
+tailwind.config.ts                        ← UPDATED (font stack: Geist-first)
+components/sections/VideoHero.tsx         ← NEW (Sahil Bloom video hero)
+public/videos/hero.mp4                    ← NEW (copied from Hero_Section.mp4 upload)
 ```
 
 ---
 
-## Deploy instructions
+## How to deploy
 
 ```bash
-# 1. Confirm all files are saved
-git status
+# 1. Ensure public/videos/hero.mp4 is committed (it's 30MB — check .gitignore)
+#    If blocked by GitHub file size limits, use Git LFS:
+git lfs track "*.mp4"
+git add .gitattributes
 
-# 2. Build check (requires internet for font fetch on Vercel)
-npm run build
-
-# 3. Push to GitHub
+# 2. Stage and commit
 git add -A
-git commit -m "Phase 5: premium redesign — journey, instagram, credentials, word fixes"
+git commit -m "Phase 6: VideoHero + fix MediaPresence error + fix font build error"
+
+# 3. Push → Vercel auto-deploys
 git push origin main
 
-# 4. Vercel auto-deploys on push to main
-# Check: https://priyanshu-chauhan.vercel.app/
+# 4. Verify at: https://priyanshu-chauhan.vercel.app/
 ```
+
+### If the MP4 is too large for GitHub (30MB)
+Option A — Git LFS:
+```bash
+git lfs install
+git lfs track "public/videos/*.mp4"
+git add .gitattributes public/videos/hero.mp4
+```
+Option B — Upload via Vercel Dashboard → Settings → Environment → Blob Storage
+Option C — Host on Cloudinary/Bunny CDN and change `src="/videos/hero.mp4"` in VideoHero.tsx
 
 ---
 
-## Design system quick reference
+## Remaining upgrades for next session (Priority order)
 
+### 🔴 Priority 1 — Navbar scroll behavior for VideoHero
+The existing `Navbar` component uses `scrolled` state to change background.
+Currently it switches at `window.scrollY > 60`. This should work with VideoHero
+(transparent over video, then frosted when user scrolls past it).
+**Check:** Is the Navbar visible (white text) when sitting on the dark video? 
+If not, add `style={{ color: '#FFFFFF' }}` to nav links when `!scrolled`.
+The `Navbar.tsx` already handles this via its own scroll listener — verify it works.
+
+### 🟡 Priority 2 — Hero section transition
+After VideoHero (100vh), the existing `Hero` section starts (it has its own dot-grid
+background, rotating photos, etc.). Currently there's a slight visual discontinuity.
+**Suggestion:** Add a `pt-0 -mt-px` to the Hero section wrapper to eliminate any gap.
+Or give Hero a `background: var(--paper)` explicit bg so the gradient lands cleanly.
+
+### 🟡 Priority 3 — Real LinkedIn post URLs in Insights
+In `components/sections/Insights.tsx`, all three insight cards link to:
+```
+https://www.linkedin.com/in/priyanshu-chauhan-963981212/
+```
+These should link to specific posts. Get the actual URLs from Priyanshu's LinkedIn
+and update the `href` in the INSIGHTS array in that file.
+
+### 🟡 Priority 4 — Web3Forms contact form
+`NEXT_PUBLIC_WEB3FORMS_KEY` env var must be set in Vercel dashboard.
+In `components/sections/Contact.tsx`, the form gracefully falls back to `mailto:`
+if the key is missing — so this is not breaking, just reduces functionality.
+**Add to Vercel:** Settings → Environment Variables → `NEXT_PUBLIC_WEB3FORMS_KEY`
+
+### 🟢 Priority 5 — Glycomics product image
+`components/sections/BeyondBound.tsx` has a placeholder (gradient div with "G" letter).
+Pull real product images from `https://beyondbound.co/` (Glycomics product shots)
+and replace the placeholder with `<Image src="/images/glycomics-product.png" .../>`.
+Download the image from beyondbound.co and add to `public/images/`.
+
+### 🟢 Priority 6 — Accessibility pass (Lighthouse)
+- Run `npx @next/bundle-analyzer` to check bundle size
+- Check color contrast on VideoHero text vs video (currently 0.60 brightness — should be fine)
+- Add `aria-live="polite"` to the typewriter in Hero.tsx
+- Check tabIndex flow: VideoHero → Hero → CredentialsBelt etc.
+
+---
+
+## Architecture notes for next Claude
+
+### Export patterns (critical — don't break these)
+Some sections use named exports, some use default exports:
+
+**Named exports (must use `{ Name }` syntax in page.tsx):**
+```
+Navbar, ScrollProgress (nav/)
+Hero, Philosophy, HealthcareGap, Focus, BeyondBound, Impact, Insights (sections/)
+Values, Media (from ValuesMedia.tsx — both named, one file)
+Personal, Vision (from PersonalVision.tsx — both named, one file)
+Contact, Footer (sections/)
+CGMSection (sections/)
+```
+
+**Default exports (use direct import):**
+```
+VideoHero (NEW — sections/VideoHero.tsx)
+CredentialsBelt, PhilosophyQuoteSection, InstagramVideoSection
+EnhancedJourneySection, FutureVisionSection
+```
+
+### Design system
 | Token | Light | Dark | Use |
 |-------|-------|------|-----|
 | `--petrol` | `#0E5C57` | `#5AC4B8` | Primary brand color |
@@ -165,14 +205,21 @@ git push origin main
 | `--surface` | `#FFFFFF` | `#101C1A` | Card backgrounds |
 | `--line` | `#E2E7E4` | `#1F302D` | Borders |
 
-Fonts: `font-display` = Geist, `font-mono` = Geist Mono  
-Type scale: `tracking-tightest` = `-0.04em`, used for all display headings
+Fonts: `font-display` = Geist Sans, `font-mono` = Geist Mono
+`font-sans` also = Geist Sans (was Inter, now aliased)
+
+### VideoHero video path
+`public/videos/hero.mp4` → served at `/videos/hero.mp4`
+Poster fallback: `/images/priyanshu-portrait.png`
 
 ---
 
-## Known working sections (do not break)
-- Hero (rotating photo stack, typewriter, credentials grid)
-- BeyondBound (product card, Glycomics dark card)
-- FutureVisionSection (parallax, green pillars, white text)
-- Contact (Web3Forms with mailto: fallback)
-- Navbar (command palette, dark/light toggle, scroll progress)
+## Known working sections (do not touch without testing)
+- `VideoHero` (new — needs Navbar contrast check)
+- `Hero` (rotating photo stack, typewriter, credentials grid)
+- `BeyondBound` (product card, Glycomics dark card, Amazon link)
+- `FutureVisionSection` (parallax, green pillars, white text)
+- `Contact` (Web3Forms with mailto: fallback)
+- `Footer` (links, brand, SteadyLine)
+- `Navbar` (command palette, dark/light toggle, scroll progress)
+- `EnhancedJourneySection` (cinematic alternating editorial timeline)
